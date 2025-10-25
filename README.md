@@ -15,7 +15,7 @@ Secure RESTful API for core banking operations:
 
 ## 🛠️ Tech Stack
 - **Backend**: FastAPI + Python 3.9
-- **Database**: PostgreSQL + SQLAlchemy ORM
+- **Database**: SQLite + SQLAlchemy ORM
 - **Auth**: JWT tokens + bcrypt hashing
 - **Testing**: pytest, Postman
 
@@ -25,7 +25,7 @@ Secure RESTful API for core banking operations:
 
 ### Prerequisites
 - Python 3.7+
-- PostgreSQL
+- SQLite (comes pre-installed with Python) (no separate setup needed)
 
 ### Installation
 ```bash
@@ -40,9 +40,8 @@ source venv/bin/activate  # Windows: venv\Scripts\activate
 # Install dependencies
 pip install -r requirements.txt
 
-# Configure database
-cp .env.example .env
-# Edit .env with your PostgreSQL credentials
+# SQLite auto-creates smartbank.db
+# The database file 'smartbank.db' will be automatically created when you run the app.
 
 # Run application
 uvicorn app.main:app --reload
@@ -195,7 +194,6 @@ pytest --cov=app tests/
 fastapi==0.104.1
 uvicorn==0.24.0
 sqlalchemy==2.0.23
-psycopg2-binary==2.9.9
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
 pydantic==2.5.0
